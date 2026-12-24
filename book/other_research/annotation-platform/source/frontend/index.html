@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Annotation Platform</title><link rel="stylesheet" href="/style.css?v=project-home"></head><body>
+<header class="app-header"><a id="projectHome" class="brand" href="/" aria-label="Annotation Platform プロジェクト一覧">Annotation Platform</a><span class="header-spacer"></span><div class="header-actions"><nav id="workspaceActions" class="workspace-actions" aria-label="プロジェクトの操作" hidden><button id="exportOpen" class="icon-button" type="button" aria-label="エクスポート" title="エクスポート"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></svg></button><button id="settingsBtn" class="icon-button" type="button" aria-label="設定" title="設定"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.6 2.4 1.5.9 2.4-.7 2 3.5-1.8 1.7v1.8l1.8 1.7-2 3.5-2.4-.7-1.5.9-.6 2.4h-4l-.6-2.4-1.5-.9-2.4.7-2-3.5 1.8-1.7v-1.8L3.5 9.1l2-3.5 2.4.7 1.5-.9z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></button></nav><details id="accountMenu" class="account-menu"><summary><span class="avatar" aria-hidden="true">●</span><span id="who"></span><span aria-hidden="true">⌄</span></summary><div class="account-dropdown"><button id="reviewOpen" hidden>確認・履歴</button><button id="usersBtn">利用者管理</button><button id="backupOpen">バックアップ状態</button><button id="passwordBtn">パスワード変更</button><button id="logout">ログアウト</button></div></details></div></header>
+<p id="message" class="notification" role="status" aria-live="polite"></p>
+<section id="login" class="login-page"><div class="login-card"><h1>ログイン</h1><form id="loginForm"><label for="username">ユーザー名</label><input id="username" autocomplete="username" required placeholder="ユーザー名を入力"><label for="password">パスワード</label><input id="password" type="password" autocomplete="current-password" required placeholder="パスワードを入力"><button class="primary">ログイン</button></form></div></section>
+<section id="projects" class="page" hidden><div class="page-heading"><h1>プロジェクト</h1><span class="count-label" id="projectCount"></span></div><div class="create-project"><h2>新しいプロジェクト</h2><form id="projectForm"><label class="grow">プロジェクト名<input id="projectName" placeholder="例：イチゴの領域アノテーション" required></label><label class="grow">説明 <span class="muted">任意</span><input id="projectDescription" placeholder="目的や対象データ"></label><button class="primary">作成</button></form></div><div class="table-wrap"><table><thead><tr><th>プロジェクト名</th><th>説明</th><th class="action-column">操作</th></tr></thead><tbody id="projectRows"></tbody></table><p id="projectsEmpty" class="empty-copy" hidden>まだプロジェクトがありません．上のフォームから作成できます．</p></div></section>
+<section id="users" class="page" hidden><div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>利用者管理</h1><p class="muted">アカウントの発行と，システム全体の権限を管理します．</p></div></div><div class="create-project"><h2>アカウントを発行</h2><form id="userForm"><label>表示名<input id="newName" placeholder="表示名" required></label><label>ユーザー名<input id="newUsername" placeholder="半角英数" required></label><label class="grow">初期パスワード<input id="newPassword" placeholder="12文字以上" type="password" minlength="12" required></label><button class="primary">発行</button></form></div><div class="table-wrap"><table><thead><tr><th>利用者</th><th>有効</th><th>システム管理者</th><th>プロジェクト作成</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+<section id="workspace" hidden>
+<span id="saveStatus" class="sr-only" role="status"></span>
+<div id="panels">
+<aside id="left" aria-label="データ一覧">
+<div class="panel-title">
+ <h2>データ</h2><span id="mediaCount" class="count-label">0件</span>
+ <div class="library-actions">
+  <button id="addMedia" type="button" aria-label="画像・動画を追加" title="画像・動画を追加" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="toggleMediaSearch" type="button" aria-label="ファイル名で検索" title="ファイル名で検索" aria-expanded="false" aria-controls="mediaSearch"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></button>
+  <button id="toggleMediaFilter" type="button" aria-label="確認状態で絞り込み" title="確認状態で絞り込み" aria-expanded="false" aria-controls="mediaFilter"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg></button>
+ </div>
+</div>
+<input id="uploadFile" type="file" accept="image/*,video/*" hidden>
+<div class="library-controls">
+ <input id="mediaSearch" type="search" placeholder="ファイル名で検索" aria-label="ファイル名で検索" hidden>
+ <select id="mediaFilter" aria-label="確認状態で絞り込み" hidden><option value="all">すべての状態</option><option value="working">未確認</option><option value="approved">確認済み</option></select>
+</div>
+<div id="mediaList" class="media-list"></div><p id="mediaEmpty" class="empty-copy" hidden>データがありません．画像や動画を登録してください．</p>
+</aside>
+<div class="panel-rail" id="leftRail"><div id="leftResize" class="panel-splitter" role="separator" tabindex="0" aria-label="データ一覧の幅を変更" aria-orientation="vertical" aria-controls="left"></div>
+<button id="leftToggle" class="panel-toggle" type="button" aria-controls="left" aria-expanded="true" aria-label="データ一覧をたたむ" title="データ一覧をたたむ">‹</button></div><main class="editor-main">
+<div id="imageStage" class="image-stage"><div id="assetTitle" class="asset-title" hidden></div><div id="canvasView"><canvas id="canvas" aria-label="アノテーション編集領域"></canvas><div id="samBusy" class="sam-busy" role="status" aria-live="polite" hidden><span class="sam-spinner" aria-hidden="true"></span><span id="samBusyText">SAM推論中…</span></div><p id="canvasEmpty" class="canvas-empty">画像動画を選択してください．</p><span id="canvasMode" class="canvas-mode" hidden></span></div>
+<div class="frame-navigation"><input id="timeline" aria-label="フレーム位置" type="range" min="0" max="0" value="0"><footer><div class="frame-buttons"><button id="previous" title="前へ A" aria-label="前へ A"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 12H6m5-5-5 5 5 5"/></svg></button><label class="frame-number">フレーム<input id="frame" type="number" value="0" min="0"></label><button id="next" title="次へ D" aria-label="次へ D"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12m-5-5 5 5-5 5"/></svg></button></div><span id="frameInfo" class="frame-info"></span><label class="step-input">間隔<input id="step" type="number" min="1" max="1000" value="5"></label>
+<div id="imageControls" class="image-controls" aria-label="画像の操作" hidden>
+<button id="panTool" type="button" title="画像を移動" aria-label="画像を移動" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg></button>
+<button id="fit" type="button" title="全体表示" aria-label="全体表示"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+<button id="undo" type="button" title="取り消し Ctrl+Z" aria-label="取り消し Ctrl+Z"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-2"/></svg></button>
+<button id="redo" type="button" title="やり直し Ctrl+Shift+Z" aria-label="やり直し Ctrl+Shift+Z"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4 4-4 4m4-4H10a5 5 0 0 0 0 10h2"/></svg></button>
+</div></footer></div></div></main>
+<div class="panel-rail" id="rightRail"><div id="rightResize" class="panel-splitter" role="separator" tabindex="0" aria-label="操作パネルの幅を変更" aria-orientation="vertical" aria-controls="right"></div>
+<button id="rightToggle" class="panel-toggle" type="button" aria-controls="right" aria-expanded="true" aria-label="アノテーションパネルをたたむ" title="アノテーションパネルをたたむ">›</button></div><aside id="right" aria-label="アノテーション操作"><div class="inspector-heading"><h2>アノテーション</h2></div>
+<div id="labelsPanel" class="inspector-panel"><div class="section-heading"><h2>ラベル</h2><button id="editLabels" class="text-button small">設定</button></div><label for="classValue" class="sr-only">クラス</label><select id="classValue" class="class-native"></select><div id="classPalette" class="class-palette"></div><p id="classesEmpty" class="muted">ラベル設定でクラスを作成してください．</p><div class="inspector-section"><div class="button-row drawing-tools"><button id="brushTool" aria-pressed="true"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 3 4 4-8 8-4-4 8-8Z"/><path d="M6 11c-4 0-2 6-5 7 5 2 9-1 9-4"/></svg><span>ブラシ</span></button><button id="eraserTool" aria-pressed="false"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 4 7 7-9 9H7l-5-5L13 4Z"/><path d="m7 10 7 7M11 20h10"/></svg><span>消しゴム</span></button><button id="clearMask" class="tool-clear" title="現在フレームの塗り・SAM指定点・未確定の輪郭を消去">クリア</button></div><label class="range-label">サイズ <output id="brushValue">20 px</output><input id="size" type="range" min="1" max="150" value="20"></label></div><section id="aiPanel" class="sam-section">
+
+
+<div class="button-row sam-point-tools"><button id="positiveTool" aria-pressed="false">対象を指定</button><button id="negativeTool" aria-pressed="false">除外する</button></div>
+
+
+<div class="button-row sam-confirm-row"><button id="applyCandidate" class="primary grow" disabled title="ラベル確定 F">ラベル確定 <kbd>F</kbd></button></div>
+<details class="quiet-details tracking-options"><summary>追跡の設定</summary><p class="helper-text">最後にラベルを確定したフレームから追跡します．動画のつなぎ目では停止します．</p><label>終了フレーム<input id="trackEnd" type="number" min="0" value="0"></label><label>処理間隔（フレーム）<input id="trackStep" type="number" min="1" max="1000" value="5"></label></details>
+<button id="track" class="full-width sam-track" title="ラベル確定後に後続フレームへ追跡 T" disabled>後続フレームへ追跡 <kbd>T</kbd></button>
+<p id="samFlowHint" class="helper-text" hidden></p>
+<p id="jobState" class="helper-text" aria-live="polite"></p><button id="cancelJob" class="text-button small" hidden>推論・追跡を中止</button>
+
+
+
+</section><div class="inspector-section mask-visibility"><label class="switch-label"><input id="visible" type="checkbox" checked><span>マスクを表示</span></label></div><details class="quiet-details"><summary>クラスの定義版</summary><label>表示・保存する版<select id="classSet"></select></label></details></div>
+
+
+</aside></div><div id="shortcutsBar" class="shortcuts-bar" aria-label="ショートカット"><span><kbd>F</kbd> ラベル確定</span><span><kbd>T</kbd> 後続へ追跡</span><span><kbd>A</kbd> / <kbd>D</kbd> フレーム移動</span><span><kbd>Ctrl</kbd>＋<kbd>A / D</kbd> 1フレーム</span><span><kbd>Ctrl</kbd>＋ホイール 拡大縮小</span><span><kbd>Ctrl</kbd>＋<kbd>Z</kbd> 取り消し</span><span><kbd>Ctrl</kbd>＋<kbd>Shift</kbd>＋<kbd>Z</kbd> やり直し</span></div></section>
+<dialog id="reviewPanel" class="review-dialog"><div class="dialog-header"><h2>作業の確認・承認</h2><button type="button" class="closeDialog" aria-label="確認画面を閉じる">×</button></div><div class="review-dialog-content"><div class="section-heading"><h2>確認・承認</h2></div><p id="reviewState" class="review-summary">未確認</p><div class="inspector-section"><h3>フレームの確認</h3><p class="helper-text">輪郭を確認してから記録します．対象がないフレームも明示的に確認してください．</p><button id="reviewFrame" class="primary full-width">現在フレームを確認</button><button id="reviewEmpty" class="full-width">対象なしとして確認</button><button id="resolveUndecided" class="text-button small">未判定領域を背景へ変更</button></div><div class="inspector-section"><h3>ファイルの承認</h3><p class="helper-text">全対象フレームの確認後に管理者が承認し，編集をロックします．</p><button id="approveMedia" class="full-width">最終確認してロック</button><div class="button-row"><button id="reeditRequest">再編集を申請</button><button id="acceptReedit">申請を承認</button></div><button id="reviewHistory" class="text-button small">確認履歴・旧版を開く</button></div><details class="quiet-details"><summary>確認対象の設定</summary><p class="helper-text">管理者が最初に設定します．既存の確認済み版は変更されません．</p><label>確認するフレームの間隔<input id="reviewStride" type="number" min="1" max="10000" value="5"></label><button id="makeTargets">確認対象を作成</button></details><details class="quiet-details"><summary>未保存変更の管理</summary><button id="discardUnsaved" class="danger-text">このタブの未保存変更を破棄</button><button id="clearAbandoned" class="danger-text">管理者：残った未保存記録を破棄</button></details></div></dialog><dialog id="labelsDialog"><div class="dialog-header"><h2>ラベル設定</h2><button type="button" class="closeDialog" aria-label="ラベル設定を閉じる">×</button></div><section id="labelSettings" class="settings-pane"><p>アノテーションするクラスの名前と色を設定します．変更は新しい定義版として保存され，既存の定義は残ります．</p><div class="class-table-head"><span>番号</span><span>クラス名</span><span>色</span><span></span></div><div id="classRows"></div><div class="settings-actions"><button id="addClass" type="button">＋ クラスを追加</button><button id="saveClasses" class="primary" type="button">クラス設定を保存</button></div></section></dialog><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="dialog-header"><h2 id="settingsTitle">設定</h2><button type="button" class="closeDialog" aria-label="設定を閉じる">×</button></div><div class="settings-tabs" role="tablist" aria-label="設定の種類"><button id="settingsGeneralTab" role="tab" data-settings="generalSettings" aria-selected="true">基本情報</button><button id="settingsMembersTab" role="tab" data-settings="memberSettings" aria-selected="false">参加者・編集権限</button></div><section id="generalSettings" class="settings-pane"><p>プロジェクトの名前と説明を設定します．</p><form id="settingsForm"><label>プロジェクト名<input id="editProjectName" required></label><label>説明<span class="description-field"><textarea id="editProjectDescription" rows="4" placeholder="対象データや作業の目的"></textarea></span></label><button class="primary">変更を保存</button></form></section><section id="memberSettings" class="settings-pane" hidden><p>参加者と，このプロジェクトでの役割を設定します．</p><div id="memberList"></div><form id="memberForm"><label>利用者を選択<select id="memberUserPicker"><option value="">利用者IDを直接入力</option></select><input id="memberId" placeholder="利用者ID" required></label><label>役割<select id="memberRole"><option value="editor">編集者</option><option value="viewer">閲覧専用</option><option value="manager">プロジェクト管理者</option><option value="remove">参加を解除</option></select></label><label class="switch-label"><input id="memberExport" type="checkbox">出力を許可</label><button class="primary">参加者を更新</button></form><p class="helper-text">システム管理者は一覧から利用者を選択できます．プロジェクト管理者は，管理者から受け取った利用者IDを入力してください．</p></section></dialog>
+<dialog id="videoDialog" aria-labelledby="videoEditorTitle">
+ <div class="video-editor-header">
+  <div><h2 id="videoEditorTitle">動画編集</h2><p id="videoSourceName" class="muted"></p></div>
+  <button class="closeDialog" type="button" aria-label="動画編集を閉じる">×</button>
+ </div>
+ <div class="video-editor-top">
+ <div class="video-editor-preview">
+  <img id="editStill" alt="現在位置のフレーム">
+  <video id="editPlayer" playsinline preload="metadata" aria-label="動画プレビュー" hidden></video>
+ </div>
+ <section class="video-transcript" aria-labelledby="videoTranscriptTitle">
+  <h3 id="videoTranscriptTitle">文字起こし</h3>
+  <p id="editTranscriptStatus" role="status"></p>
+  <button id="editTranscriptStart" type="button" hidden>再試行</button>
+  <div id="editTranscriptLines" aria-label="発話の一覧"></div>
+ </section>
+ </div>
+ <div class="video-editor-transport">
+  <button id="editBack" type="button" title="1フレーム前" aria-label="1フレーム前"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6v12m13-12-8 6 8 6Z"/></svg></button>
+  <button id="editPlay" type="button">再生</button>
+  <button id="editForward" type="button" title="1フレーム後" aria-label="1フレーム後"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6v12M6 6l8 6-8 6Z"/></svg></button>
+  <output id="editTime" aria-label="再生位置"></output>
+ </div>
+ <div class="video-editor-timeline">
+  <div class="video-edit-actions">
+   <button id="editSplit" type="button" title="現在位置で分割">✂ 分割</button>
+   <button id="editDelete" type="button">区間を削除</button>
+   <button id="editUndo" type="button" title="取り消し Ctrl+Z"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-2"/></svg> 取り消し</button>
+   <output id="editDuration" aria-label="残す長さ"></output>
+  </div>
+  <div id="editTicks" aria-hidden="true"></div>
+  <input id="editSeek" type="range" min="0" value="0" step="any" aria-label="タイムラインの位置">
+  <div id="editThumbnails" role="slider" tabindex="0" aria-label="サムネイルで再生位置を指定" aria-valuemin="0">
+   <div id="editFilmstrip" aria-hidden="true"></div>
+   <div id="editClips" aria-hidden="true"></div>
+   <div id="editFilmstripPlayhead" aria-hidden="true"></div>
+  </div>
+  <p id="editNotice" class="video-editor-notice" role="status"></p>
+ </div>
+ <form id="videoEditForm" class="video-editor-footer">
+  <label for="editVideoName">編集版の名前</label>
+  <input id="editVideoName" maxlength="255" required>
+  <button id="commitEdit" class="primary" type="submit">確定</button>
+ </form>
+</dialog><dialog id="historyDialog"><h2>確認履歴・旧確認済み版</h2><div id="historyContent"></div><button class="closeDialog">閉じる</button></dialog>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+<div class="dialog-header"><h2 id="exportTitle">エクスポート</h2><button type="button" class="closeDialog" aria-label="エクスポートを閉じる">×</button></div>
+<div class="export-dialog-content"><p id="exportProject"></p><div id="exportVersions"></div><label>形式<select id="exportFormat"><option value="png">PNG（16ビットのクラスID）</option><option value="xany">X-AnyLabeling JSON</option><option value="yolo">YOLO semantic PNG</option><option value="coco">COCO Panoptic（stuffのみ）</option></select></label><label><input id="allowLossy" type="checkbox">X-AnyLabelingの変換差を許容する（PNGも同梱）</label><button id="startExport">エクスポート</button><p id="exportCount"></p><div id="exportHistory"></div></div>
+</dialog>
+<dialog id="backupDialog"><h2>バックアップ状態</h2><p id="backupState"></p><p>復元は管理者の専用CLIで独立領域へ実施します．稼働DBへ上書きしません．</p><button class="closeDialog">閉じる</button></dialog><dialog id="passwordDialog"><form id="passwordForm"><h2>パスワード変更</h2><label>現在のパスワード<input id="oldPassword" type="password" autocomplete="current-password" required></label><label>新しいパスワード<input id="changedPassword" type="password" autocomplete="new-password" minlength="12" required></label><button>変更してログアウト</button><button type="button" class="closeDialog">閉じる</button></form></dialog>
+<script src="/app.js?v=project-home" type="module"></script></body></html>

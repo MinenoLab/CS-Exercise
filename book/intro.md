@@ -28,6 +28,7 @@
 - [**XREAL Beam Proアプリ試作**](other_research/beam_pro_field_input_support/beam_pro_field_input_support)
 - [**SO-ARM101 構築手順まとめ**](other_research/so-arm101_setup/so-arm101_setup)
 - [**Label Studio環境構築まとめ**](other_research/label-studio_setup/label-studio_setup)
+- [**セグメンテーション用アノテーションツール**](other_research/annotation-platform/annotation-platform)
 - [**子メロン検出モデルの構築手順**](other_research/melon_detection/README)
 - [**3DGSパイプラインマニュアル**](https://alzobaer.github.io/3dgs-pipeline-manual/)
 - [**Unitree Go2を題材とした強化学習の実施**](other_research/unitree-Go2-Reinforcement-Learning/01_概要.md)

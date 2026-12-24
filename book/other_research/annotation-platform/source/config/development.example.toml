@@ -1,0 +1,10 @@
+# 空欄の4項目には、このアプリを設置する環境の絶対パスを指定してください。
+app_id = "annotation-platform"
+code_dir = ""          # リポジトリのルート
+data_dir = ""          # コードとは独立したデータ保存用ディレクトリ
+database_path = ""     # データ保存先に置くSQLiteファイル
+log_path = ""          # データ保存先に置くログファイル
+web_port = 8082
+inference_url = ""
+gpu_enabled = false    # SAM用のGPUはai.tomlで設定します。
+backup_dir = ""        # バックアップを利用する場合に指定します。

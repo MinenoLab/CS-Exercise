@@ -1,0 +1,31 @@
+# ローカル環境と依存パッケージ
+/.venv*/
+/services/vendor/
+/frontend/node_modules/
+/frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# 実運用の設定・データ
+/config/local.toml
+/config/development.toml
+/config/web.toml
+/config/web.https.toml
+/config/ai.toml
+.env
+.env.*
+!.env.example
+*.sqlite3*
+*.sqlite
+*.db
+*.log
+*.token
+*.safetensors
+*.pt
+
+# 開発履歴・スクリーンショット・計測結果はサーバーで保管
+/artifacts/
+/docs/*
+!/docs/public_demo_davis.md

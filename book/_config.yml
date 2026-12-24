@@ -5,6 +5,9 @@ title: 静岡大学情報学部 峰野研究室公開教材
 author: the wacky guys of MinenoLab
 logo: images/minelab_logo.png
 
+exclude_patterns:
+  - other_research/annotation-platform/source
+
 # Force re-execution of notebooks on each build.
 # See https://jupyterbook.org/content/execute.html
 execute:
@@ -47,3 +50,4 @@ sphinx:
       copyright: "2026 Mineno Laboratory"
     html_extra_path:
       - other_research/so-arm101_setup/videos
+      - other_research/annotation-platform/assets/annotation-platform-workflow-demo.mp4

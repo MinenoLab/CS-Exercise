@@ -56,6 +56,8 @@ parts:
         title: SO-ARM101 構築手順まとめ
       - file: other_research/label-studio_setup/label-studio_setup
         title: Label Studio 環境構築まとめ
+      - file: other_research/annotation-platform/annotation-platform
+        title: セグメンテーション用アノテーションツール
       - file: other_research/melon_detection/README
         title: 子メロン検出モデル構築手順
         sections:

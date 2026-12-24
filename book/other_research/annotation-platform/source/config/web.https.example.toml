@@ -1,0 +1,7 @@
+# 公開用ホスト名はスキーム・ポートを含めず指定する．
+secure_cookie = true
+allowed_hosts = ["annotation.example.org"]
+import_roots = []
+session_seconds = 28800
+max_upload_bytes = 536870912
+hidden_project_ids = []

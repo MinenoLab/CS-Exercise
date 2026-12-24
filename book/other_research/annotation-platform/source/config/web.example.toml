@@ -1,0 +1,6 @@
+secure_cookie = false
+allowed_hosts = ["127.0.0.1", "localhost"]
+import_roots = []
+session_seconds = 28800
+max_upload_bytes = 536870912
+hidden_project_ids = []

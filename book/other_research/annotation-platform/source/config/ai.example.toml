@@ -1,0 +1,3 @@
+gpu_enabled = false
+allocation = ""
+sam_url = "http://127.0.0.1:8002"
